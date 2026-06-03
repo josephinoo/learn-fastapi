@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface-container-high: #222a3d;
+  --color-surface-dim: #0b1326;
+  --color-surface: #0b1326;
+  --color-on-error-container: #ffdad6;
+  --color-primary-container: #1ea293;
+  --color-primary-fixed-dim: #66d9c9;
+  --color-on-secondary: #002a78;
+  --color-tertiary: #ffb95f;
+  --color-secondary-fixed-dim: #b4c5ff;
+  --color-surface-container: #171f33;
+  --color-error: #ffb4ab;
+  --color-surface-variant: #2d3449;
+  --color-secondary-container: #0053db;
+  --color-outline: #869390;
+  --color-on-background: #dae2fd;
+  --color-secondary-fixed: #dbe1ff;
+  --color-on-primary-container: #00302b;
+  --color-on-tertiary: #472a00;
+  --color-on-primary-fixed: #00201c;
+  --color-tertiary-fixed: #ffddb8;
+  --color-on-tertiary-fixed-variant: #653e00;
+  --color-primary-fixed: #84f6e5;
+  --color-inverse-surface: #dae2fd;
+  --color-tertiary-container: #ca8100;
+  --color-tertiary-fixed-dim: #ffb95f;
+  --color-on-tertiary-fixed: #2a1700;
+  --color-surface-container-highest: #2d3449;
+  --color-surface-container-low: #131b2e;
+  --color-outline-variant: #3d4947;
+  --color-on-surface-variant: #bcc9c6;
+  --color-on-secondary-fixed: #00174b;
+  --color-on-secondary-container: #cdd7ff;
+  --color-primary: #66d9c9;
+  --color-inverse-on-surface: #283044;
+  --color-on-secondary-fixed-variant: #003ea8;
+  --color-surface-bright: #31394d;
+  --color-on-primary-fixed-variant: #005048;
+  --color-inverse-primary: #006a60;
+  --color-on-tertiary-container: #3e2400;
+  --color-on-primary: #003731;
+  --color-surface-container-lowest: #060e20;
+  --color-error-container: #93000a;
+  --color-surface-tint: #66d9c9;
+  --color-on-error: #690005;
+  --color-background: #0b1326;
+  --color-on-surface: #dae2fd;
+  --color-secondary: #b4c5ff;
+
+  --spacing-sidebar-width: 280px;
+  --spacing-editor-min-width: 45%;
+  --spacing-gutter: 1.5rem;
+  --spacing-internal-component-padding: 1rem;
+  --spacing-section-padding: 2rem;
+
+  --font-display-lg: "Hanken Grotesk", sans-serif;
+  --font-label-caps: "Inter", sans-serif;
+  --font-headline-md: "Hanken Grotesk", sans-serif;
+  --font-headline-sm: "Hanken Grotesk", sans-serif;
+  --font-code-block: "JetBrains Mono", monospace;
+  --font-body-md: "Inter", sans-serif;
+  --font-body-sm: "Inter", sans-serif;
+}
+
+/* Custom utilities mapped from tailwind config */
+@utility text-display-lg {
+  font-size: 40px;
+  line-height: 48px;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+@utility text-label-caps {
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+@utility text-headline-md {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+}
+@utility text-headline-sm {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+}
+@utility text-code-block {
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+}
+@utility text-body-md {
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+}
+@utility text-body-sm {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-on-surface);
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.code-syntax-keyword { color: #c678dd; }
+.code-syntax-func { color: #61afef; }
+.code-syntax-string { color: #98c379; }
+.code-syntax-comment { color: #5c6370; font-style: italic; }
+.code-syntax-decorator { color: #d19a66; }
+
+.custom-scrollbar::-webkit-scrollbar { width: 6px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: var(--color-surface-variant); border-radius: 10px; }
+
+/* Custom collapsed sidebar styles */
+aside.collapsed {
+  width: 80px;
+}
+aside.collapsed .px-6, 
+aside.collapsed .px-4.mb-2, 
+aside.collapsed span.font-body-sm,
+aside.collapsed .mt-auto .flex-col a span:not(.material-symbols-outlined) {
+  display: none;
+}
+aside.collapsed .px-2 {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+aside.collapsed nav a {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+aside.collapsed nav a span.material-symbols-outlined {
+  margin-right: 0;
+}
+.ml-sidebar-collapsed {
+  margin-left: 80px !important;
+  width: calc(100% - 80px) !important;
+}
